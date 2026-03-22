@@ -1,0 +1,62 @@
+---
+title: "掌握现代 CSS Grid：构建复杂布局"
+date: "2026-03-15"
+tag: "CSS"
+description: "CSS Grid 已经成为布局的事实标准。本文将带你领略它的强大之处。"
+---
+
+# 掌握 CSS Grid
+
+CSS Grid 不仅仅是表格布局的现代版，它是一个全新的二维布局模型。
+
+## 基础示例
+
+我们可以轻松创建一个响应式的网格布局：
+
+```css
+.container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  padding: 1rem;
+}
+
+.item {
+  background-color: #f3f4f6;
+  border: 1px solid #e5e7eb;
+  padding: 2rem;
+  text-align: center;
+}
+```
+
+## 区域命名
+
+Grid 允许我们给区域命名，使布局代码更具可读性：
+
+```css
+.layout {
+  display: grid;
+  grid-template-areas:
+    "header header"
+    "sidebar main"
+    "footer footer";
+  grid-template-columns: 200px 1fr;
+  grid-template-rows: auto 1fr auto;
+  min-height: 100vh;
+}
+
+.header {
+  grid-area: header;
+}
+.main {
+  grid-area: main;
+}
+.sidebar {
+  grid-area: sidebar;
+}
+.footer {
+  grid-area: footer;
+}
+```
+
+这就是 Grid 的魅力所在。

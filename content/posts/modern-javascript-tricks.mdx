@@ -1,0 +1,61 @@
+---
+title: "2024 年你必须知道的 Modern JavaScript 技巧"
+date: "2024-03-10"
+tag: "JS"
+description: "进阶你的 JavaScript 技能，写出更优雅、更高效的代码。"
+---
+
+# JavaScript 进阶技巧
+
+JavaScript 发展迅速，许多传统写法现在都有了更简洁的替代方案。
+
+## 1. 结构赋值与重命名
+
+```javascript
+const user = {
+  id: 1,
+  firstName: "Jane",
+  lastName: "Doe",
+};
+
+const { firstName: name, lastName } = user;
+console.log(name); // "Jane"
+```
+
+## 2. 异步迭代器 (Async Iterators)
+
+处理流式数据时非常有用：
+
+```javascript
+async function printStream(iterator) {
+  for await (const chunk of iterator) {
+    console.log("接收到数据块:", chunk);
+  }
+}
+```
+
+## 3. 数组的高阶使用
+
+```javascript
+const users = [
+  { name: "Alice", active: true },
+  { name: "Bob", active: false },
+  { name: "Charlie", active: true },
+];
+
+const activeUserNames = users
+  .filter(u => u.active)
+  .map(u => u.name);
+
+console.log(activeUserNames); // ["Alice", "Charlie"]
+```
+
+## 4. 可选链与空值合并
+
+这是目前最常用的语法之一：
+
+```javascript
+const settings = config?.ui?.theme ?? "default";
+```
+
+希望这些技巧能帮助你提高开发效率。

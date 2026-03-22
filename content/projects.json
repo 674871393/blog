@@ -1,0 +1,47 @@
+[
+  {
+    "category": "Maintained",
+    "projects": [
+      {
+        "name": "Vitesse",
+        "link": "https://github.com/antfu/vitesse",
+        "desc": "Opinionated Vite starter template.",
+        "icon": "vitesse"
+      },
+      {
+        "name": "UnoCSS",
+        "link": "https://github.com/unocss/unocss",
+        "desc": "The instant on-demand atomic CSS engine.",
+        "icon": "unocss"
+      }
+    ]
+  },
+  {
+    "category": "Works",
+    "projects": [
+      {
+        "name": "Slidev",
+        "link": "https://github.com/slidevjs/slidev",
+        "desc": "Presentation Slides for Developers.",
+        "icon": "slidev"
+      },
+      {
+        "name": "Vitest",
+        "link": "https://github.com/vitest-dev/vitest",
+        "desc": "A blazing fast unit test framework powered by Vite.",
+        "icon": "vitest"
+      }
+    ]
+  },
+  {
+    "category": "Experimental",
+    "projects": [
+      {
+        "name": "Shiki Magic-Move",
+        "link": "https://github.com/shikijs/shiki-magic-move",
+        "desc": "Smooth element transitions between code blocks.",
+        "icon": "shiki"
+      }
+    ]
+  }
+]

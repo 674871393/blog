@@ -1,26 +1,168 @@
 @import "tailwindcss";
+@plugin "@tailwindcss/typography";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Refined High-Contrast Minimalist Palette */
+  --background: 0 0% 100%;
+  --foreground: 240 5.9% 10%; /* #18181B - zinc-950 */
+
+  --muted: 240 4.8% 95.9%;
+  --muted-foreground: 240 3.8% 46.1%; /* zinc-500 */
+
+  --border: 240 5.9% 90%;
+  --primary: 174 42% 43%;
+  --primary-foreground: 0 0% 100%;
+
+  --accent: 240 4.8% 95.9%;
+  --radius: 0.5rem;
+}
+
+.dark {
+  /* High-Luminance Dark Mode for Clarity */
+  --background: 240 10% 2%; /* #030303 - Near black */
+  --foreground: 0 0% 100%; /* Pure white text for titles */
+
+  --muted: 240 3.7% 12%; 
+  --muted-foreground: 240 5% 75%; /* zinc-300 for clearer intro text */
+
+  --border: 240 3.7% 18%;
+  --primary: 174 42% 43%;
+  --primary-foreground: 0 0% 0%;
+
+  --accent: 240 3.7% 10%;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-accent: hsl(var(--accent));
+  --color-border: hsl(var(--border));
+  
+  --font-sans: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-mono), ui-monospace, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  body {
+    @apply bg-background text-foreground font-sans transition-colors duration-500 selection:bg-primary/20 selection:text-primary;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-bold text-foreground mt-8 mb-4 tracking-tight;
+  }
+
+  a {
+    @apply transition-all duration-300 border-b border-transparent hover:border-primary/40 no-underline text-inherit cursor-pointer;
+  }
+
+  p {
+    @apply leading-relaxed mb-5 text-[1rem];
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer utilities {
+  .prose-minimal {
+    @apply max-w-none text-foreground leading-relaxed text-[1rem];
+  }
+
+  .nav-link {
+    @apply text-muted-foreground hover:text-foreground transition-all duration-300 text-[14px] font-medium lowercase;
+  }
+
+  .post-item {
+    @apply flex items-baseline gap-4 py-4 no-underline border-none;
+  }
+
+  .post-link {
+    @apply text-[1.1rem] font-bold group-hover:text-primary transition-all duration-300;
+  }
+}
+
+/* Antfu-style Year Header - High-End Subtle Style */
+.year-header {
+  @apply relative text-8xl font-black text-black/[0.1] dark:text-white/[0.08] select-none pointer-events-none -ml-4 -mb-16 tracking-tighter;
+}
+
+/* --- Shiki & Rehype Pretty Code --- */
+[data-rehype-pretty-code-fragment] {
+  @apply relative my-8 overflow-hidden rounded-xl border border-border/10 shadow-sm transition-colors duration-500;
+}
+
+/* Dual theme background logic */
+[data-rehype-pretty-code-fragment][data-theme='light'],
+[data-rehype-pretty-code-fragment] [data-theme='light'] {
+  background-color: #fcfcfc;
+}
+
+.dark [data-rehype-pretty-code-fragment][data-theme='dark'],
+.dark [data-rehype-pretty-code-fragment] [data-theme='dark'] {
+  background-color: #0b0b0b;
+}
+
+/* Dual theme visibility logic */
+[data-rehype-pretty-code-fragment][data-theme='dark'],
+[data-rehype-pretty-code-fragment] [data-theme='dark'] {
+  display: none;
+}
+
+.dark [data-rehype-pretty-code-fragment][data-theme='light'],
+.dark [data-rehype-pretty-code-fragment] [data-theme='light'] {
+  display: none;
+}
+
+.dark [data-rehype-pretty-code-fragment][data-theme='dark'],
+.dark [data-rehype-pretty-code-fragment] [data-theme='dark'] {
+  display: block;
+}
+
+[data-rehype-pretty-code-title] {
+  @apply flex items-center gap-2 border-b border-border/5 bg-muted/20 px-4 py-3 font-mono text-[11px] font-bold uppercase tracking-widest text-muted-foreground/30;
+}
+
+[data-rehype-pretty-code-fragment] pre {
+  @apply m-0 overflow-x-auto py-6 text-[13px] leading-relaxed font-mono selection:bg-primary/20;
+}
+
+[data-rehype-pretty-code-fragment] code {
+  @apply grid min-w-full bg-transparent px-0 font-mono text-inherit;
+  counter-reset: line;
+}
+
+[data-rehype-pretty-code-fragment] [data-line] {
+  @apply px-4 border-l-2 border-transparent;
+}
+
+[data-rehype-pretty-code-fragment] [data-line-numbers] [data-line] {
+  @apply px-2;
+}
+
+[data-rehype-pretty-code-fragment] [data-line-numbers] [data-line]::before {
+  @apply mr-4 inline-block w-4 text-right text-muted-foreground/30;
+  counter-increment: line;
+  content: counter(line);
+}
+
+/* Highlighted line */
+[data-rehype-pretty-code-fragment] [data-highlighted-line] {
+  @apply border-l-primary bg-primary/5 dark:bg-primary/[0.03];
+}
+
+/* Highlighted characters */
+[data-rehype-pretty-code-fragment] [data-highlighted-chars] {
+  @apply rounded bg-zinc-200/50 dark:bg-zinc-800/50 p-0.5;
+}
+
+/* Diff styles */
+[data-rehype-pretty-code-fragment] [data-line].diff.remove {
+  @apply bg-red-500/10 border-l-red-500/50;
+}
+
+[data-rehype-pretty-code-fragment] [data-line].diff.add {
+  @apply bg-green-500/10 border-l-green-500/50;
 }
