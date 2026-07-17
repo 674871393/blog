@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { format, parseISO } from "date-fns";
 import { motion } from "framer-motion";
+import { siteConfig } from "@/lib/config";
 
 interface Post {
   slug: string;
@@ -47,7 +48,7 @@ export default function HomeClient({ latestPosts, postsByYear, sortedYears, tota
           variants={fadeIn}
           className="text-4xl font-bold tracking-tight text-foreground mb-8 text-wrap-balance"
         >
-          DECODER
+          Zayne Gan
         </motion.h1>
         
         <motion.div 
@@ -55,22 +56,16 @@ export default function HomeClient({ latestPosts, postsByYear, sortedYears, tota
           className="prose prose-zinc dark:prose-invert leading-relaxed text-wrap-pretty text-[1rem]"
         >
           <p>
-            全栈工程师 / 开源爱好者 / 极简主义设计追随者。
-          </p>
-          <p>
-            专注于构建**高性能 Web 应用**与**数字化排版美学**。这里是我记录技术思考、工程实践与生活感悟的数字花园。
+            这里是我的数字花园。我在这里记录生活点滴，沉淀工作遇到的问题、技术思考与工程实践，并展示自己做的一些小项目。
           </p>
           <p className="text-muted-foreground text-sm">
-            目前致力于探索现代 Web 架构的最优实践，并持续为开源社区贡献代码。
+            崇尚极简主义，相信持续的记录与思考能够带来长久的进步。
           </p>
         </motion.div>
 
         <motion.div variants={fadeIn} className="flex gap-6 mt-12 items-center">
-           <a href="https://github.com" target="_blank" className="text-primary hover:opacity-70 transition-opacity border-none flex items-center gap-1.5 font-medium">
+           <a href={siteConfig.github} target="_blank" className="text-primary hover:opacity-70 transition-opacity border-none flex items-center gap-1.5 font-medium">
              github
-           </a>
-           <a href="https://twitter.com" target="_blank" className="text-primary hover:opacity-70 transition-opacity border-none flex items-center gap-1.5 font-medium">
-             twitter
            </a>
            <div className="h-3 w-px bg-border/40 mx-2"></div>
            <Link href="/about" className="nav-link border-none opacity-80 hover:opacity-100 italic">

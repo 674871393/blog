@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import { format, parseISO } from "date-fns";
 import Link from "next/link";
+import { siteConfig } from "@/lib/config";
 import rehypePrettyCode from "rehype-pretty-code";
 import rehypeSlug from "rehype-slug";
 import TOC from "@/components/TOC";
@@ -80,9 +81,6 @@ export default async function PostPage({ params }: Props) {
             <Link href="/blog" className="nav-link border-none group flex items-center gap-2">
               <span className="group-hover:-translate-x-1 transition-transform">←</span> 返回博客
             </Link>
-            <a href={`https://github.com/user/blog/edit/main/content/posts/${post.slug}.mdx`} target="_blank" className="nav-link border-none opacity-40 text-xs italic">
-              在 GitHub 上编辑此页
-            </a>
           </div>
         </footer>
       </article>

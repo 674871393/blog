@@ -50,7 +50,7 @@ export default function ArchiveClient({ postsByYear, sortedYears }: Props) {
         variants={fadeIn}
         className="text-4xl font-bold tracking-tight mb-8 text-wrap-balance"
       >
-        归档
+        文章
       </motion.h1>
 
       {/* 标签过滤器 */}

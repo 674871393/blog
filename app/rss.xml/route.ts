@@ -18,9 +18,9 @@ export async function GET() {
   const rss = `<?xml version="1.0" encoding="UTF-8" ?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>DECODER | 极简主义数字花园</title>
+    <title>Zayne Gan's Blog</title>
     <link>${siteUrl}</link>
-    <description>记录关于 Web 技术、系统架构与极简主义的思考。</description>
+    <description>记录生活、工作问题、技术思考、工程实践与个人项目的数字花园。</description>
     <atom:link href="${siteUrl}/rss.xml" rel="self" type="application/rss+xml" />
     <language>zh-CN</language>
     ${items}

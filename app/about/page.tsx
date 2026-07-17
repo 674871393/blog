@@ -1,12 +1,11 @@
 import Link from "next/link";
 import { Github, Twitter, Linkedin, Mail, ArrowUpRight } from "lucide-react";
+import { siteConfig } from "@/lib/config";
 
 export default function AboutPage() {
   const socialLinks = [
-    { name: "GitHub", url: "https://github.com", icon: Github },
-    { name: "Twitter", url: "https://twitter.com", icon: Twitter },
-    { name: "LinkedIn", url: "https://linkedin.com", icon: Linkedin },
-    { name: "Email", url: "mailto:author@example.com", icon: Mail },
+    { name: "GitHub", url: siteConfig.github, icon: Github },
+    { name: "Email", url: siteConfig.email, icon: Mail },
   ];
 
   return (
@@ -19,10 +18,13 @@ export default function AboutPage() {
       <div className="prose prose-zinc dark:prose-invert prose-minimal space-y-12 text-wrap-pretty">
         <section className="space-y-4">
           <p>
-            你好！我是一名沉迷于极简主义、开源和构建高效工具的开发人员。我坚信良好的设计应该是潜移默化的。
+            你好！我是甘泽霖，一名对生活、工程与技术充满热情的开发者。
           </p>
           <p>
-            这个博客是我的“数字花园”，在这里我分享关于 Web 开发、系统架构以及对未来编程趋势的思考。相比于堆砌功能，我更倾向于通过剥离非核心元素来寻找最优解。
+            这个博客是我的“数字花园”。在这里，我真诚地记录自己的日常生活，沉淀工作遇到的各种问题，分享技术上的思考与工程实践，并展示自己做的一些有趣的小项目。
+          </p>
+          <p>
+            相比于盲目堆砌功能，我更倾向于通过剥离非核心元素来寻找最优解。我相信，持续的文字沉淀与实践，能帮助我们更好地构建事物与生活。
           </p>
         </section>
 
@@ -68,8 +70,8 @@ export default function AboutPage() {
 
       <footer className="mt-32 pt-12 border-t border-border/10">
          <p className="text-[11px] text-muted-foreground/30 uppercase tracking-[0.3em] font-mono leading-relaxed">
-           inspired by antfu's minimal philosophy<br />
-           built with next.js, tailwind & geist fonts
+           受 antfu 极简主义设计哲学启发<br />
+           基于 next.js, tailwind & geist 字体构建
          </p>
       </footer>
     </div>
