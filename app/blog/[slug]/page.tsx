@@ -78,8 +78,8 @@ export default async function PostPage({ params }: Props) {
 
         <footer className="mt-20 pt-8 border-t border-border/10 flex flex-col gap-6">
           <div className="flex justify-between items-center text-sm text-muted-foreground">
-            <Link href="/blog" className="nav-link border-none group flex items-center gap-2">
-              <span className="group-hover:-translate-x-1 transition-transform">←</span> 返回博客
+            <Link href="/archive" className="nav-link border-none group flex items-center gap-2">
+              <span className="group-hover:-translate-x-1 transition-transform">←</span> 返回
             </Link>
           </div>
         </footer>
